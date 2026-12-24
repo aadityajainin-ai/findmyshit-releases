@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — FindMyShit</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --emerald-soft: #ECFDF5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .back-btn {
+      text-decoration: none;
+      color: var(--emerald-dark);
+      background: var(--emerald-soft);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+    h1 {
+      font-size: 1.85rem;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 24px 0 8px;
+      color: var(--ink);
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    li { margin-bottom: 6px; }
+    .highlight {
+      background: var(--emerald-soft);
+      border-left: 4px solid var(--emerald);
+      padding: 14px 16px;
+      border-radius: 10px;
+      color: #065F46;
+      font-size: 0.95rem;
+      margin: 16px 0 24px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+    footer a { color: var(--emerald-dark); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="brand" href="/">
+        <span class="logo">F</span>
+        <span>FindMyShit</span>
+      </a>
+      <a class="back-btn" href="/">← Back to Home</a>
+    </div>
+
+    <main class="card">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last updated: December 24, 2026 · Developer: Aaditya Jain</p>
+
+      <div class="highlight">
+        <strong>Short version:</strong> FindMyShit is an offline-first app. Your items, storage locations, photos, and videos stay privately on your own device — we do not sell, rent, or track your personal inventory.
+      </div>
+
+      <h2>1. Data Stored Locally on Your Device</h2>
+      <p>All inventory entries, item photos, storage spot photos, storage videos, movement logs, and app preferences are stored locally in your device's browser/app storage (IndexedDB and localStorage). You remain in full control of this data and can export or delete it anytime from Settings.</p>
+
+      <h2>2. Camera &amp; Microphone Permissions</h2>
+      <p>FindMyShit requests camera and microphone permissions solely when you choose to take item photos or record storage spot videos inside the app. Media is saved directly to your device and is never recorded in the background.</p>
+
+      <h2>3. Optional AI Search &amp; Auto-Tagging</h2>
+      <p>Offline search works completely without internet. When you explicitly use <strong>Ask AI</strong> or enable <strong>Auto-Tag</strong>, only the relevant search text or item details needed to generate search matches or tags are sent securely to our AI helper service. We do not build ad profiles or sell this data to third parties.</p>
+
+      <h2>4. App Update Checks</h2>
+      <p>To notify you when a newer release is available, the app checks a public version file hosted at <code>findmyshit.pages.dev/version.json</code>. This request contains no personal account data or inventory content.</p>
+
+      <h2>5. Optional Cloud Backup (Google Drive)</h2>
+      <p>If you choose to enable Google Drive backup in future updates, FindMyShit will only request restricted access to its own hidden app data folder (<code>drive.appdata</code>) in your personal Google Drive to save and restore your encrypted vault backup. We cannot read your other Drive files.</p>
+
+      <h2>6. Children's Privacy</h2>
+      <p>FindMyShit does not knowingly collect personal information from children under 13.</p>
+
+      <h2>7. Contact &amp; Updates</h2>
+      <p>We may update this Privacy Policy as new features are added. Any changes will be posted on this page with an updated date. For questions or support, reach out via our <a href="https://github.com/aadityajainin-ai/findmyshit-releases/issues" target="_blank" rel="noopener">GitHub Releases page</a>.</p>
+    </main>
+
+    <footer>
+      © 2026 FindMyShit by Aaditya Jain · <a href="/">findmyshit.pages.dev</a>
+    </footer>
+  </div>
+</body>
+</html>
