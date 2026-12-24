@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10B981" />
+  <meta name="description" content="FindMyShit — Home stuff, found in seconds. Private offline home inventory vault with item photos, spot videos, and Hinglish AI search." />
+  <title>FindMyShit — Home stuff, found in seconds</title>
+
+  <!-- Pre-Paint Motion Guard: Ensures reveal elements start hidden with zero flash -->
+  <script>
+    document.documentElement.classList.add('motion-ready');
+  </script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAF9F6',
+            emerald: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+              900: '#065F46',
+            },
+            amber: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       60FPS REPEATING SCROLL-REVEAL & TOP PROGRESS BAR
+       Strictly GPU-composited properties (opacity + transform)
+       ============================================================ */
+    :root {
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --reveal-dur: 620ms;
+    }
+
+    /* Slim 3px Emerald Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #10B981 0%, #059669 75%, #F59E0B 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    /* Hidden state before entering viewport (resets when scrolled out) */
+    .motion-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      will-change: opacity, transform;
+      transition:
+        opacity var(--reveal-dur) var(--ease-out-expo) var(--delay, 0ms),
+        transform var(--reveal-dur) var(--ease-out-expo) var(--delay, 0ms);
+    }
+
+    /* Visible state when intersecting viewport */
+    .motion-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth tactile hover & press feedback on cards and buttons */
+    .tactile-card {
+      transition:
+        transform 220ms var(--ease-out-expo),
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+    }
+    .tactile-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.12);
+    }
+    .tactile-card:active {
+      transform: scale(0.985);
+    }
+
+    .tactile-btn {
+      transition:
+        transform 180ms var(--ease-out-expo),
+        background-color 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease;
+    }
+    .tactile-btn:hover {
+      transform: translateY(-1px);
+    }
+    .tactile-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* True Reduced Motion Support: No displacement, gentle 150ms opacity fade */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      .motion-ready [data-reveal] {
+        transform: none !important;
+        transition: opacity 150ms ease var(--delay, 0ms) !important;
+      }
+      .motion-ready [data-reveal].is-visible {
+        transform: none !important;
+      }
+      .tactile-card:hover,
+      .tactile-card:active,
+      .tactile-btn:hover,
+      .tactile-btn:active {
+        transform: none !important;
+      }
+      #scroll-progress {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FAF9F6] text-[#0F172A] font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900 overflow-x-hidden">
+
+  <!-- Slim 3px Emerald Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       1. STICKY CLEAN WHITE NAVBAR
+       ============================================================ -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Lockup: Emerald 'F' + Amber Sparkle Logo -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <svg class="w-9 h-9 rounded-xl shadow-sm shrink-0 transition-transform duration-150 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FindMyShit Logo">
+          <rect width="64" height="64" rx="16" fill="#10B981"/>
+          <path d="M18 15H44V24H27V30H40V38H27V50H18V15Z" fill="#FFFFFF"/>
+          <circle cx="31" cy="31" r="8.5" fill="#10B981" stroke="#FFFFFF" stroke-width="3.2"/>
+          <line x1="25" y1="37" x2="18.5" y2="43.5" stroke="#10B981" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M49 9L50.8 14.2L56 16L50.8 17.8L49 23L47.2 17.8L42 16L47.2 14.2L49 9Z" fill="#F59E0B"/>
+        </svg>
+        <div class="flex items-center gap-2.5">
+          <span class="font-display font-bold text-lg tracking-tight text-[#0F172A]">FindMyShit</span>
+          <!-- Compact Live Version Pill -->
+          <span id="nav-version-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-500/25 text-[11.5px] font-semibold text-emerald-700">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+            <span id="nav-version-text">v1.0.12 &middot; 16.5 MB</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Clean Download APK CTA -->
+      <a href="#"
+         data-apk-download
+         class="tactile-btn inline-flex items-center gap-2 bg-[#10B981] hover:bg-[#059669] text-white text-sm font-semibold px-4 py-2.5 rounded-full shadow-sm">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Download APK</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         2. HERO SECTION + INTERACTIVE ANDROID PHONE MOCKUP
+         ============================================================ -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 md:pt-16 md:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Column: Copy & CTAs -->
+        <div class="lg:col-span-7 flex flex-col items-start text-left">
+          <!-- Subtle Pill Badge -->
+          <div data-reveal style="--delay: 0ms"
+               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-500/25 text-emerald-700 text-xs sm:text-sm font-semibold mb-5">
+            <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+            <span>Free Android App &middot; Offline-First &middot; Zero Ads</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 data-reveal style="--delay: 70ms"
+              class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] tracking-tight text-[#0F172A] leading-[1.09] mb-5">
+            Never ask &lsquo;Where did I keep it?&rsquo; again.
+          </h1>
+
+          <!-- Subtitle -->
+          <p data-reveal style="--delay: 140ms"
+             class="text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl mb-7">
+            FindMyShit is your private home inventory vault. Snap a photo or quick spot video, search in Hinglish or with AI, and locate anything at home in seconds.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div data-reveal style="--delay: 210ms"
+               class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <a href="#"
+               data-apk-download
+               class="tactile-btn inline-flex items-center justify-center gap-3 bg-[#10B981] hover:bg-[#059669] text-white font-semibold px-6 py-3.5 rounded-2xl shadow-md shadow-emerald-500/20">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span class="flex flex-col items-start leading-tight">
+                <span class="text-base font-bold">Download FindMyShit APK</span>
+                <span id="hero-cta-subtext" class="text-[11.5px] font-medium text-emerald-50/90 mt-0.5">v1.0.12 &middot; 16.5 MB &middot; Signed APK</span>
+              </span>
+            </a>
+
+            <a href="#install"
+               class="tactile-btn inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 font-semibold text-base px-6 py-4 rounded-2xl shadow-xs">
+              <span>How to Install</span>
+              <svg class="w-4 h-4 text-[#475569]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Live Release Notes Pill -->
+          <div data-reveal style="--delay: 270ms"
+               class="mt-5 inline-flex items-center gap-2 text-xs sm:text-sm text-[#475569] bg-white border border-slate-200/90 px-3.5 py-2 rounded-xl shadow-xs">
+            <svg class="w-4 h-4 text-[#F59E0B] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+            </svg>
+            <span id="hero-release-notes">Ultra-smooth 60fps performance &amp; clean new-user vault.</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Android Phone UI Mockup -->
+        <div data-reveal style="--delay: 160ms" class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-[342px] bg-[#0F172A] rounded-[42px] p-2.5 shadow-2xl border-[3px] border-slate-800">
+            <!-- Phone Screen -->
+            <div class="bg-[#FAF9F6] rounded-[33px] overflow-hidden flex flex-col h-[610px] relative border border-slate-200/80">
+
+              <!-- Android Status Bar -->
+              <div class="px-5 pt-2.5 pb-1 flex items-center justify-between text-[11px] font-semibold text-[#0F172A] bg-[#FAF9F6]">
+                <span>9:41</span>
+                <div class="w-16 h-4 bg-[#0F172A] rounded-full"></div>
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20l8.5-10.5C18.2 7.8 15.2 6.5 12 6.5S5.8 7.8 3.5 9.5L12 20z"/></svg>
+                  <div class="w-5 h-2.5 border border-[#0F172A] rounded-[3px] p-[1px] flex items-center">
+                    <div class="w-full h-full bg-[#10B981] rounded-[1px]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- App Header Inside Phone -->
+              <div class="px-3.5 pt-2 pb-2.5 bg-[#FAF9F6] border-b border-slate-200/70">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-7 h-7 rounded-lg shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="64" height="64" rx="16" fill="#10B981"/>
+                      <path d="M18 15H44V24H27V30H40V38H27V50H18V15Z" fill="#FFFFFF"/>
+                      <circle cx="31" cy="31" r="8.5" fill="#10B981" stroke="#FFFFFF" stroke-width="3.2"/>
+                      <line x1="25" y1="37" x2="18.5" y2="43.5" stroke="#10B981" stroke-width="4.2" stroke-linecap="round"/>
+                      <path d="M49 9L50.8 14.2L56 16L50.8 17.8L49 23L47.2 17.8L42 16L47.2 14.2L49 9Z" fill="#F59E0B"/>
+                    </svg>
+                    <div>
+                      <div class="text-[13px] font-bold text-[#0F172A] leading-none">FindMyShit</div>
+                      <div class="text-[9.5px] text-[#475569] mt-0.5">Interactive preview</div>
+                    </div>
+                  </div>
+                  <span id="mock-count-badge" class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-500/25 px-2 py-0.5 rounded-full">4 items</span>
+                </div>
+
+                <!-- Live Interactive Search Input inside Phone -->
+                <div class="flex items-center gap-1.5 bg-white border border-slate-200 focus-within:border-[#10B981] rounded-full pl-3 pr-1 py-1 shadow-xs transition-colors">
+                  <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                  <input id="mock-search-input"
+                         type="text"
+                         placeholder="Type charger, keys, tools..."
+                         autocomplete="off"
+                         class="w-full min-w-0 bg-transparent text-[11.5px] text-[#0F172A] placeholder:text-slate-400 focus:outline-none" />
+                  <button id="mock-clear-btn" type="button" aria-label="Clear preview search"
+                          class="hidden w-5 h-5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs flex items-center justify-center shrink-0">&times;</button>
+                  <span class="inline-flex items-center gap-1 bg-[#047857] text-white text-[10px] font-semibold px-2.5 py-1 rounded-full shrink-0">
+                    <svg class="w-2.5 h-2.5 text-[#F59E0B]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+                    AI
+                  </span>
+                </div>
+
+                <!-- Quick Search Chips: charger, keys, tools -->
+                <div class="flex items-center gap-1.5 mt-2 overflow-x-auto pb-0.5">
+                  <span class="text-[9.5px] font-medium text-[#475569] shrink-0">Try:</span>
+                  <button type="button" data-sample-query="charger" class="mock-query-chip px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-white border border-slate-200 text-[#475569] hover:border-[#10B981] hover:text-emerald-700 transition-colors shrink-0">charger</button>
+                  <button type="button" data-sample-query="keys" class="mock-query-chip px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-white border border-slate-200 text-[#475569] hover:border-[#10B981] hover:text-emerald-700 transition-colors shrink-0">keys</button>
+                  <button type="button" data-sample-query="tools" class="mock-query-chip px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-white border border-slate-200 text-[#475569] hover:border-[#10B981] hover:text-emerald-700 transition-colors shrink-0">tools</button>
+                </div>
+              </div>
+
+              <!-- Browse Switcher: By Category | By Spot -->
+              <div class="px-3.5 pt-2.5 pb-1.5 flex items-center justify-between">
+                <div class="inline-flex bg-slate-200/60 border border-slate-200 rounded-full p-0.5" role="tablist">
+                  <button id="mock-tab-cat" type="button" role="tab" aria-selected="true"
+                          class="px-2.5 py-1 rounded-full bg-white text-[10px] font-semibold text-[#0F172A] shadow-xs transition-all">
+                    By Category
+                  </button>
+                  <button id="mock-tab-spot" type="button" role="tab" aria-selected="false"
+                          class="px-2.5 py-1 rounded-full text-[10px] font-medium text-[#475569] hover:text-[#0F172A] transition-all">
+                    By Spot
+                  </button>
+                </div>
+                <span id="mock-mode-hint" class="text-[9.5px] text-[#475569] font-medium">2-Col Grid</span>
+              </div>
+
+              <!-- Dynamic Mockup Feed -->
+              <div id="mock-feed" class="px-3.5 pt-1 pb-20 overflow-y-auto flex-1"></div>
+
+              <!-- Floating "+ Add" Pill -->
+              <div class="absolute bottom-14 right-3.5 bg-[#047857] text-white text-[11.5px] font-semibold px-3.5 py-2 rounded-full shadow-md flex items-center gap-1 pointer-events-none">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Add</span>
+              </div>
+
+              <!-- Bottom Navigation Bar -->
+              <div class="absolute bottom-0 inset-x-0 h-12 bg-white border-t border-slate-200/80 grid grid-cols-3 items-center px-2 text-[9.5px] font-medium">
+                <div class="flex flex-col items-center justify-center text-emerald-700 font-semibold bg-emerald-50 py-1 rounded-full">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                  <span>Vault</span>
+                </div>
+                <div class="flex flex-col items-center justify-center text-slate-500">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <span>AI Search</span>
+                </div>
+                <div class="flex flex-col items-center justify-center text-slate-500">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+                  <span>Settings</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. FEATURES SECTION (6 Clean Cards, Repeating Staggered Reveal)
+         ============================================================ -->
+    <section id="features" class="bg-white border-y border-slate-200/80 py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-12">
+          <span data-reveal style="--delay: 0ms" class="inline-block text-xs font-bold uppercase tracking-wider text-[#059669]">
+            Why FindMyShit
+          </span>
+          <h2 data-reveal style="--delay: 70ms" class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-[#0F172A] mt-2">
+            Built for speed, privacy, and everyday home stuff.
+          </h2>
+          <p data-reveal style="--delay: 140ms" class="text-base text-[#475569] mt-3">
+            Everything you need to remember where keys, cables, tools, and documents live &mdash; without clutter or subscriptions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Feature 1 -->
+          <article data-reveal style="--delay: 0ms" class="tactile-card bg-[#FAF9F6] border border-slate-200/90 rounded-2xl p-6 flex flex-col gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-500/20 text-[#059669] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-[#0F172A]">Ultra-Smooth 60fps UI</h3>
+            <p class="text-sm text-[#475569] leading-relaxed">
+              Lightweight native-feel interface with zero lag and instant sheet transitions.
+            </p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article data-reveal style="--delay: 70ms" class="tactile-card bg-[#FAF9F6] border border-slate-200/90 rounded-2xl p-6 flex flex-col gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-500/20 text-[#059669] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-[#0F172A]">Offline-First Vault</h3>
+            <p class="text-sm text-[#475569] leading-relaxed">
+              All your items, photos, and videos stay privately on your phone via IndexedDB.
+            </p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article data-reveal style="--delay: 140ms" class="tactile-card bg-[#FAF9F6] border border-slate-200/90 rounded-2xl p-6 flex flex-col gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-500/20 text-[#059669] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-[#0F172A]">Item + Spot Video</h3>
+            <p class="text-sm text-[#475569] leading-relaxed">
+              Save item photos plus a quick 480p storage-spot video so you remember the exact shelf or drawer.
+            </p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article data-reveal style="--delay: 0ms" class="tactile-card bg-[#FAF9F6] border border-slate-200/90 rounded-2xl p-6 flex flex-col gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-500/25 text-[#D97706] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-[#0F172A]">AI &amp; Hinglish Search</h3>
+            <p class="text-sm text-[#475569] leading-relaxed">
+              Search naturally by look, use, or everyday slang like &ldquo;chabi&rdquo;, &ldquo;wire&rdquo;, or &ldquo;blue box&rdquo;.
+            </p>
+          </article>
+
+          <!-- Feature 5 -->
+          <article data-reveal style="--delay: 70ms" class="tactile-card bg-[#FAF9F6] border border-slate-200/90 rounded-2xl p-6 flex flex-col gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-500/20 text-[#059669] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/>
+                <polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-[#0F172A]">In-App Auto-Updates</h3>
+            <p class="text-sm text-[#475569] leading-relaxed">
+              Get notified inside the app whenever a new signed release drops and update without losing data.
+            </p>
+          </article>
+
+          <!-- Feature 6 -->
+          <article data-reveal style="--delay: 140ms" class="tactile-card bg-[#FAF9F6] border border-slate-200/90 rounded-2xl p-6 flex flex-col gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-500/20 text-[#059669] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-[#0F172A]">100% Free &amp; Private</h3>
+            <p class="text-sm text-[#475569] leading-relaxed">
+              No login walls, no trackers, no subscriptions. Export or restore JSON backups anytime.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. 3-STEP INSTALL GUIDE ("Install in 30 Seconds")
+         ============================================================ -->
+    <section id="install" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+      <div class="max-w-2xl mb-10">
+        <span data-reveal style="--delay: 0ms" class="inline-block text-xs font-bold uppercase tracking-wider text-[#059669]">
+          Quick Setup
+        </span>
+        <h2 data-reveal style="--delay: 70ms" class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-[#0F172A] mt-2">
+          Install in 30 Seconds
+        </h2>
+        <p data-reveal style="--delay: 140ms" class="text-sm sm:text-base text-[#475569] mt-2">
+          Direct signed release APK &mdash; fast, clean, and ready to use right away.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Step 1 -->
+        <div data-reveal style="--delay: 0ms" class="tactile-card bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs">
+          <div class="w-10 h-10 rounded-full bg-[#10B981] text-white font-display font-bold text-sm flex items-center justify-center mb-4">1</div>
+          <h3 class="font-display font-bold text-base text-[#0F172A] mb-1.5">Download the APK</h3>
+          <p class="text-sm text-[#475569] leading-relaxed">
+            Tap the Download button to grab the latest signed <span class="font-medium text-[#0F172A]">FindMyShit-Release.apk</span> (<span id="install-size-text">16.5 MB</span>).
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div data-reveal style="--delay: 80ms" class="tactile-card bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs">
+          <div class="w-10 h-10 rounded-full bg-[#10B981] text-white font-display font-bold text-sm flex items-center justify-center mb-4">2</div>
+          <h3 class="font-display font-bold text-base text-[#0F172A] mb-1.5">Allow &amp; Install</h3>
+          <p class="text-sm text-[#475569] leading-relaxed">
+            Open the downloaded file and allow &ldquo;Install from this source&rdquo; if Android prompts you.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div data-reveal style="--delay: 160ms" class="tactile-card bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs">
+          <div class="w-10 h-10 rounded-full bg-[#10B981] text-white font-display font-bold text-sm flex items-center justify-center mb-4">3</div>
+          <h3 class="font-display font-bold text-base text-[#0F172A] mb-1.5">Start Your Vault</h3>
+          <p class="text-sm text-[#475569] leading-relaxed">
+            Open FindMyShit, add your first item in seconds, and never lose track again.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. BOTTOM DOWNLOAD CTA CARD
+         ============================================================ -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 md:pb-24">
+      <div data-reveal style="--delay: 0ms"
+           class="bg-[#047857] text-white rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 shadow-lg">
+        <div class="max-w-xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-200 mb-2">
+            <svg class="w-3.5 h-3.5 text-[#F59E0B]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+            Home stuff, found in seconds
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight leading-tight">
+            Ready to organize your home vault?
+          </h2>
+          <p class="text-emerald-100/90 text-sm sm:text-base mt-2">
+            100% free, offline-first, and built for everyday Android use.
+          </p>
+        </div>
+
+        <a href="#"
+           data-apk-download
+           class="tactile-btn w-full md:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-emerald-50 text-[#047857] font-bold text-base px-7 py-4 rounded-2xl shadow-md shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="bottom-cta-label">Download APK &middot; v1.0.12</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       6. CLEAN FOOTER
+       ============================================================ -->
+  <footer class="bg-white border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <svg class="w-8 h-8 rounded-lg shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="16" fill="#10B981"/>
+          <path d="M18 15H44V24H27V30H40V38H27V50H18V15Z" fill="#FFFFFF"/>
+          <circle cx="31" cy="31" r="8.5" fill="#10B981" stroke="#FFFFFF" stroke-width="3.2"/>
+          <line x1="25" y1="37" x2="18.5" y2="43.5" stroke="#10B981" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M49 9L50.8 14.2L56 16L50.8 17.8L49 23L47.2 17.8L42 16L47.2 14.2L49 9Z" fill="#F59E0B"/>
+        </svg>
+        <div>
+          <div class="font-display font-bold text-base text-[#0F172A]">FindMyShit</div>
+          <div class="text-xs text-[#475569]">Built by Aaditya Jain</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-[#475569]">
+        <a id="footer-releases-link" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-[#0F172A] transition-colors">GitHub Releases</a>
+        <a href="privacy.html" class="hover:text-[#0F172A] transition-colors">Privacy Policy</a>
+        <a href="#" data-apk-download class="text-[#059669] hover:text-[#047857] font-semibold transition-colors">Download Latest APK</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       7. REPEATING SCROLL-REVEAL, PROGRESS BAR, VERSION.JSON & MOCKUP
+       ============================================================ -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------
+         A. REPEATING SCROLL-REVEAL (IntersectionObserver, NO unobserve)
+         Replays upward glide animation EVERY time elements enter view
+         ------------------------------------------------------------ */
+      function initRepeatingScrollReveals() {
+        const revealEls = document.querySelectorAll("[data-reveal]");
+
+        if (!("IntersectionObserver" in window)) {
+          revealEls.forEach((el) => el.classList.add("is-visible"));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+              } else {
+                entry.target.classList.remove("is-visible");
+              }
+            });
+          },
+          {
+            threshold: 0.12
+          }
+        );
+
+        revealEls.forEach((el) => observer.observe(el));
+      }
+
+      /* ------------------------------------------------------------
+         B. SLIM 3PX EMERALD SCROLL PROGRESS BAR (transform: scaleX)
+         ------------------------------------------------------------ */
+      function initScrollProgress() {
+        const bar = document.getElementById("scroll-progress");
+        if (!bar) return;
+
+        let ticking = false;
+        function updateBar() {
+          const doc = document.documentElement;
+          const scrollable = doc.scrollHeight - window.innerHeight;
+          const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+          bar.style.transform = `scaleX(${progress})`;
+          ticking = false;
+        }
+
+        window.addEventListener("scroll", () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateBar);
+          }
+        }, { passive: true });
+
+        updateBar();
+      }
+
+      /* ------------------------------------------------------------
+         C. LIVE VERSION.JSON LOADER + DYNAMIC FALLBACK URL
+         ------------------------------------------------------------ */
+      const GH_OWNER = "aadityajainin-ai";
+      const GH_REPO = "findmyshit-releases";
+      const APK_FILE = "FindMyShit-Release.apk";
+      const GH_BASE = "https://github.com/" + GH_OWNER + "/" + GH_REPO;
+
+      const FALLBACK_RELEASE = {
+        versionName: "1.0.12",
+        sizeMB: "16.5 MB",
+        notes: "Ultra-smooth 60fps performance & clean new-user vault.",
+        latestUrl: GH_BASE + "/releases/latest/download/" + APK_FILE
+      };
+
+      function applyReleaseData(data) {
+        const rawVer = data.versionName || (data.tag ? String(data.tag).replace(/^v/i, "") : FALLBACK_RELEASE.versionName);
+        const tag = rawVer.startsWith("v") ? rawVer : "v" + rawVer;
+        const sizeMB = data.sizeMB || FALLBACK_RELEASE.sizeMB;
+        const notes = data.notes || FALLBACK_RELEASE.notes;
+        const downloadUrl = data.latestUrl || data.apkUrl || FALLBACK_RELEASE.latestUrl;
+
+        document.querySelectorAll("[data-apk-download]").forEach((el) => {
+          el.setAttribute("href", downloadUrl);
+        });
+
+        const releasesLink = document.getElementById("footer-releases-link");
+        if (releasesLink) releasesLink.setAttribute("href", GH_BASE + "/releases");
+
+        const navVerText = document.getElementById("nav-version-text");
+        if (navVerText) navVerText.textContent = `${tag} · ${sizeMB}`;
+
+        const heroSub = document.getElementById("hero-cta-subtext");
+        if (heroSub) heroSub.textContent = `${tag} · ${sizeMB} · Signed APK`;
+
+        const notesEl = document.getElementById("hero-release-notes");
+        if (notesEl) notesEl.textContent = notes;
+
+        const installSize = document.getElementById("install-size-text");
+        if (installSize) installSize.textContent = sizeMB;
+
+        const bottomCta = document.getElementById("bottom-cta-label");
+        if (bottomCta) bottomCta.textContent = `Download APK · ${tag}`;
+      }
+
+      async function loadVersionJson() {
+        applyReleaseData(FALLBACK_RELEASE);
+        try {
+          const res = await fetch("./version.json?t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const json = await res.json();
+          if (json && typeof json === "object") applyReleaseData(json);
+        } catch (err) {
+          // Graceful fallback already applied
+        }
+      }
+
+      /* ------------------------------------------------------------
+         D. INTERACTIVE ANDROID PHONE MOCKUP
+         ------------------------------------------------------------ */
+      const MOCK_ITEMS = [
+        {
+          name: "USB-C Fast Charger",
+          spot: "Study Drawer",
+          category: "Cables & Tech",
+          keywords: "charger cable wire taar usb type c",
+          bg: "bg-emerald-50 text-[#059669]",
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>`
+        },
+        {
+          name: "Spare House Keys",
+          spot: "Bedroom Almirah",
+          category: "Home & Misc",
+          keywords: "keys key chabi lock gate almirah",
+          bg: "bg-amber-50 text-[#D97706]",
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>`
+        },
+        {
+          name: "Precision Tool Kit",
+          spot: "Balcony Toolbox",
+          category: "Tools",
+          keywords: "tools screwdriver pechkas screws repair kit",
+          bg: "bg-slate-100 text-slate-600",
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`
+        },
+        {
+          name: "HDMI & VGA Cable",
+          spot: "Study Drawer",
+          category: "Cables & Tech",
+          keywords: "cable hdmi vga charger wire monitor blue box",
+          bg: "bg-emerald-50 text-emerald-700",
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="10" y1="11" x2="10" y2="13"/><line x1="14" y1="11" x2="18" y2="11"/></svg>`
+        }
+      ];
+
+      function initInteractiveMockup() {
+        let mode = "category"; // "category" | "spot"
+        let query = "";
+
+        const feedEl = document.getElementById("mock-feed");
+        const countBadge = document.getElementById("mock-count-badge");
+        const searchInput = document.getElementById("mock-search-input");
+        const clearBtn = document.getElementById("mock-clear-btn");
+        const tabCat = document.getElementById("mock-tab-cat");
+        const tabSpot = document.getElementById("mock-tab-spot");
+        const modeHint = document.getElementById("mock-mode-hint");
+        const queryChips = document.querySelectorAll(".mock-query-chip");
+
+        function renderMockup() {
+          const q = query.trim().toLowerCase();
+          const filtered = q
+            ? MOCK_ITEMS.filter((it) => (it.name + " " + it.spot + " " + it.category + " " + it.keywords).toLowerCase().includes(q))
+            : MOCK_ITEMS;
+
+          countBadge.textContent = filtered.length + (filtered.length === 1 ? " item" : " items");
+          clearBtn.classList.toggle("hidden", !q);
+
+          queryChips.forEach((chip) => {
+            const active = chip.dataset.sampleQuery === q;
+            chip.className = active
+              ? "mock-query-chip px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#047857] text-white border border-[#047857] transition-colors shrink-0"
+              : "mock-query-chip px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-white border border-slate-200 text-[#475569] hover:border-[#10B981] hover:text-emerald-700 transition-colors shrink-0";
+          });
+
+          if (filtered.length === 0) {
+            modeHint.textContent = "0 matches";
+            feedEl.className = "px-3.5 pt-4 pb-20 flex flex-col items-center justify-center text-center flex-1";
+            feedEl.innerHTML = `
+              <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-5 w-full">
+                <div class="text-xs font-semibold text-[#0F172A]">No preview matches</div>
+                <div class="text-[10.5px] text-[#475569] mt-1">Try "charger", "keys", or "tools".</div>
+              </div>
+            `;
+            return;
+          }
+
+          if (mode === "spot" && !q) {
+            modeHint.textContent = "Grouped by Spot";
+            const groups = {};
+            filtered.forEach((it) => {
+              if (!groups[it.spot]) groups[it.spot] = [];
+              groups[it.spot].push(it);
+            });
+            feedEl.className = "px-3.5 pt-1 pb-20 flex flex-col gap-2.5 overflow-y-auto flex-1";
+            feedEl.innerHTML = Object.entries(groups).map(([spot, list]) => `
+              <div class="bg-white border border-slate-200/90 rounded-2xl p-3 flex items-center justify-between gap-2 shadow-xs">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 text-[12px] font-bold text-[#0F172A]">
+                    <svg class="w-3.5 h-3.5 text-[#059669] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span class="truncate">${spot}</span>
+                  </div>
+                  <div class="text-[10px] text-[#475569] truncate mt-0.5">${list.map((x) => x.name).join(", ")}</div>
+                </div>
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-500/25 px-2 py-0.5 rounded-full shrink-0">${list.length}</span>
+              </div>
+            `).join("");
+            return;
+          }
+
+          modeHint.textContent = q ? "Instant Match" : "2-Col Grid";
+          feedEl.className = "px-3.5 pt-1 pb-20 grid grid-cols-2 gap-2.5 overflow-y-auto flex-1 content-start";
+          feedEl.innerHTML = filtered.map((it) => `
+            <div class="bg-white border ${q ? "border-amber-400" : "border-slate-200/90"} rounded-2xl p-2 flex flex-col gap-1.5 shadow-xs">
+              <div class="w-full h-20 rounded-xl ${it.bg} flex items-center justify-center">${it.icon}</div>
+              ${q ? `<span class="inline-flex w-fit text-[9px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">AI Match</span>` : ""}
+              <div class="text-[11.5px] font-semibold text-[#0F172A] leading-tight">${it.name}</div>
+              <div class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[9.5px] font-medium truncate">
+                <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span class="truncate">${it.spot}</span>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        tabCat.addEventListener("click", () => {
+          mode = "category";
+          tabCat.className = "px-2.5 py-1 rounded-full bg-white text-[10px] font-semibold text-[#0F172A] shadow-xs transition-all";
+          tabSpot.className = "px-2.5 py-1 rounded-full text-[10px] font-medium text-[#475569] hover:text-[#0F172A] transition-all";
+          tabCat.setAttribute("aria-selected", "true");
+          tabSpot.setAttribute("aria-selected", "false");
+          renderMockup();
+        });
+
+        tabSpot.addEventListener("click", () => {
+          mode = "spot";
+          tabSpot.className = "px-2.5 py-1 rounded-full bg-white text-[10px] font-semibold text-[#0F172A] shadow-xs transition-all";
+          tabCat.className = "px-2.5 py-1 rounded-full text-[10px] font-medium text-[#475569] hover:text-[#0F172A] transition-all";
+          tabSpot.setAttribute("aria-selected", "true");
+          tabCat.setAttribute("aria-selected", "false");
+          renderMockup();
+        });
+
+        searchInput.addEventListener("input", (e) => {
+          query = e.target.value;
+          renderMockup();
+        });
+
+        queryChips.forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const val = chip.dataset.sampleQuery;
+            query = query.trim().toLowerCase() === val ? "" : val;
+            searchInput.value = query;
+            renderMockup();
+          });
+        });
+
+        clearBtn.addEventListener("click", () => {
+          query = "";
+          searchInput.value = "";
+          renderMockup();
+        });
+
+        renderMockup();
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        initRepeatingScrollReveals();
+        initScrollProgress();
+        initInteractiveMockup();
+        loadVersionJson();
+      });
+    })();
+  </script>
+</body>
+</html>
