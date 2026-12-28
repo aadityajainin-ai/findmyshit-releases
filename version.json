@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "1.0.15",
-  "tag": "v1.0.15",
-  "apkUrl": "https://github.com/aadityajainin-ai/findmyshit-releases/releases/download/v1.0.15/FindMyShit-Release.apk",
+  "versionCode": 16,
+  "versionName": "1.0.16",
+  "tag": "v1.0.16",
+  "apkUrl": "https://github.com/aadityajainin-ai/findmyshit-releases/releases/download/v1.0.16/FindMyShit-Release.apk",
   "latestUrl": "https://github.com/aadityajainin-ai/findmyshit-releases/releases/latest/download/FindMyShit-Release.apk",
   "sizeMB": "16.5 MB",
   "notes": "In-app auto-updater, ultra-smooth 60fps UI & clean new-user vault."
