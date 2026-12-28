@@ -4,8 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#10B981" />
-  <meta name="description" content="FindMyShit — Home stuff, found in seconds. Private offline home inventory vault with item photos, spot videos, and Hinglish AI search." />
+  <meta name="description" content="FindMyShit — Home stuff, found in seconds. Private offline home inventory vault with AI Photo Auto-Fill, 720p spot videos, Hinglish AI search, and automatic Google Drive sync." />
   <title>FindMyShit — Home stuff, found in seconds</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://findmyshit.pages.dev/favicon.png" />
+  <link rel="apple-touch-icon" href="https://findmyshit.pages.dev/favicon.png" />
+
+  <!-- WhatsApp / Instagram / Telegram / Twitter Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://findmyshit.pages.dev/" />
+  <meta property="og:site_name" content="FindMyShit" />
+  <meta property="og:title" content="FindMyShit — Home stuff, found in seconds" />
+  <meta property="og:description" content="Free offline-first Android app with AI Photo Auto-Fill, Hinglish AI Search, 720p Spot Videos & automatic Google Drive backup." />
+  <meta property="og:image" content="https://findmyshit.pages.dev/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FindMyShit — Home stuff, found in seconds" />
+  <meta name="twitter:description" content="Free offline-first Android app with AI Photo Auto-Fill, Hinglish AI Search, 720p Spot Videos & automatic Google Drive backup." />
+  <meta name="twitter:image" content="https://findmyshit.pages.dev/og-preview.png" />
 
   <!-- Pre-Paint Motion Guard: Ensures reveal elements start hidden with zero flash -->
   <script>
@@ -168,7 +187,7 @@
           <!-- Compact Live Version Pill -->
           <span id="nav-version-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-500/25 text-[11.5px] font-semibold text-emerald-700">
             <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
-            <span id="nav-version-text">v1.0.12 &middot; 16.5 MB</span>
+            <span id="nav-version-text">v1.0.20 &middot; 16.5 MB</span>
           </span>
         </div>
       </a>
@@ -212,7 +231,7 @@
           <!-- Subtitle -->
           <p data-reveal style="--delay: 140ms"
              class="text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl mb-7">
-            FindMyShit is your private home inventory vault. Snap a photo or quick spot video, search in Hinglish or with AI, and locate anything at home in seconds.
+            FindMyShit is your private home inventory vault. Snap a photo to AI auto-fill, record crisp 720p spot videos, search in Hinglish, and auto-sync privately to Google Drive.
           </p>
 
           <!-- Primary & Secondary CTA Buttons -->
@@ -228,7 +247,7 @@
               </svg>
               <span class="flex flex-col items-start leading-tight">
                 <span class="text-base font-bold">Download FindMyShit APK</span>
-                <span id="hero-cta-subtext" class="text-[11.5px] font-medium text-emerald-50/90 mt-0.5">v1.0.12 &middot; 16.5 MB &middot; Signed APK</span>
+                <span id="hero-cta-subtext" class="text-[11.5px] font-medium text-emerald-50/90 mt-0.5">v1.0.20 &middot; 16.5 MB &middot; Signed APK</span>
               </span>
             </a>
 
@@ -247,7 +266,7 @@
             <svg class="w-4 h-4 text-[#F59E0B] shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
             </svg>
-            <span id="hero-release-notes">Ultra-smooth 60fps performance &amp; clean new-user vault.</span>
+            <span id="hero-release-notes">Google Drive auto-sync, AI photo auto-fill &amp; crisp 720p spot videos.</span>
           </div>
         </div>
 
@@ -396,13 +415,12 @@
           <article data-reveal style="--delay: 70ms" class="tactile-card bg-[#FAF9F6] border border-slate-200/90 rounded-2xl p-6 flex flex-col gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-500/20 text-[#059669] flex items-center justify-center">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
               </svg>
             </div>
-            <h3 class="font-display font-bold text-lg text-[#0F172A]">Offline-First Vault</h3>
+            <h3 class="font-display font-bold text-lg text-[#0F172A]">Offline-First + Drive Sync</h3>
             <p class="text-sm text-[#475569] leading-relaxed">
-              All your items, photos, and videos stay privately on your phone via IndexedDB.
+              Works 100% offline on your phone, with optional zero-click Google Drive auto-backup &amp; restore.
             </p>
           </article>
 
@@ -414,9 +432,9 @@
                 <circle cx="12" cy="13" r="4"/>
               </svg>
             </div>
-            <h3 class="font-display font-bold text-lg text-[#0F172A]">Item + Spot Video</h3>
+            <h3 class="font-display font-bold text-lg text-[#0F172A]">Item + 720p Spot Video</h3>
             <p class="text-sm text-[#475569] leading-relaxed">
-              Save item photos plus a quick 480p storage-spot video so you remember the exact shelf or drawer.
+              Save item photos plus a crisp 720p storage-spot video so you remember the exact shelf or drawer.
             </p>
           </article>
 
@@ -427,9 +445,9 @@
                 <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
               </svg>
             </div>
-            <h3 class="font-display font-bold text-lg text-[#0F172A]">AI &amp; Hinglish Search</h3>
+            <h3 class="font-display font-bold text-lg text-[#0F172A]">AI Auto-Fill &amp; Hinglish Search</h3>
             <p class="text-sm text-[#475569] leading-relaxed">
-              Search naturally by look, use, or everyday slang like &ldquo;chabi&rdquo;, &ldquo;wire&rdquo;, or &ldquo;blue box&rdquo;.
+              Snap a photo to auto-fill item details, or search naturally in Hinglish like &ldquo;chabi&rdquo;, &ldquo;wire&rdquo;, or &ldquo;blue box&rdquo;.
             </p>
           </article>
 
@@ -457,7 +475,7 @@
             </div>
             <h3 class="font-display font-bold text-lg text-[#0F172A]">100% Free &amp; Private</h3>
             <p class="text-sm text-[#475569] leading-relaxed">
-              No login walls, no trackers, no subscriptions. Export or restore JSON backups anytime.
+              No ads, no trackers, no subscriptions. Your vault stays on your device and your own private Google Drive.
             </p>
           </article>
         </div>
@@ -537,7 +555,7 @@
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          <span id="bottom-cta-label">Download APK &middot; v1.0.12</span>
+          <span id="bottom-cta-label">Download APK &middot; v1.0.20</span>
         </a>
       </div>
     </section>
@@ -642,9 +660,9 @@
       const GH_BASE = "https://github.com/" + GH_OWNER + "/" + GH_REPO;
 
       const FALLBACK_RELEASE = {
-        versionName: "1.0.12",
+        versionName: "1.0.20",
         sizeMB: "16.5 MB",
-        notes: "Ultra-smooth 60fps performance & clean new-user vault.",
+        notes: "Google Drive auto-sync, AI photo auto-fill & crisp 720p spot videos.",
         latestUrl: GH_BASE + "/releases/latest/download/" + APK_FILE
       };
 
